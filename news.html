@@ -1,0 +1,610 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>اخبار ورزشی | ورزشی‌پلاس</title>
+  <meta name="description" content="جدیدترین اخبار فوتبال، جام جهانی 2026، NBA، والیبال و سایر رشته‌های ورزشی" />
+  <style>
+    /* ================ RESET & BASE ================ */
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Vazirmatn', 'Segoe UI', Tahoma, sans-serif;
+    }
+
+    :root {
+      --primary: #d32f2f;
+      --secondary: #1a237e;
+      --accent: #ffca28;
+      --dark: #0d0d0d;
+      --light: #f5f5f5;
+      --shadow: 0 10px 30px rgba(0,0,0,0.3);
+    }
+
+    body {
+      background: linear-gradient(135deg, var(--dark) 0%, #151515 100%);
+      color: var(--light);
+      overflow-x: hidden;
+      position: relative;
+    }
+
+    a {
+      text-decoration: none;
+      color: inherit;
+    }
+
+    ul {
+      list-style: none;
+    }
+
+    .container {
+      width: 90%;
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 15px;
+    }
+
+    section {
+      padding: 80px 0;
+    }
+
+    h1, h2, h3, h4 {
+      font-weight: 800;
+      line-height: 1.3;
+    }
+
+    .btn {
+      display: inline-block;
+      padding: 12px 28px;
+      background: var(--primary);
+      color: white;
+      border-radius: 50px;
+      font-weight: 700;
+      transition: all 0.3s ease;
+      border: 2px solid var(--primary);
+      cursor: pointer;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+    }
+
+    .btn:hover {
+      background: transparent;
+      transform: translateY(-3px);
+      box-shadow: var(--shadow);
+    }
+
+    .btn-outline {
+      background: transparent;
+      border: 2px solid var(--accent);
+      color: var(--accent);
+    }
+
+    .btn-outline:hover {
+      background: var(--accent);
+      color: var(--dark);
+    }
+
+    /* ================ HEADER ================ */
+    header {
+      position: fixed;
+      top: 0;
+      width: 100%;
+      z-index: 1000;
+      background: rgba(13,13,13,0.95);
+      backdrop-filter: blur(10px);
+      padding: 15px 0;
+      border-bottom: 1px solid rgba(255,255,255,0.1);
+    }
+
+    .navbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .logo {
+      font-size: 28px;
+      font-weight: 900;
+      background: linear-gradient(to right, var(--primary), var(--accent));
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 30px;
+    }
+
+    .nav-links a {
+      font-weight: 600;
+      font-size: 18px;
+      position: relative;
+      padding: 5px 0;
+    }
+
+    .nav-links a::after {
+      content: '';
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      width: 0;
+      height: 2px;
+      background: var(--accent);
+      transition: width 0.3s ease;
+    }
+
+    .nav-links a:hover::after {
+      width: 100%;
+    }
+
+    .mobile-toggle {
+      display: none;
+      background: none;
+      border: none;
+      color: white;
+      font-size: 24px;
+      cursor: pointer;
+    }
+
+    /* ================ PAGE TITLE ================ */
+    .page-header {
+      text-align: center;
+      margin: 100px 0 60px;
+    }
+
+    .page-header h1 {
+      font-size: 3.2rem;
+      background: linear-gradient(to right, var(--accent), var(--primary));
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      margin-bottom: 15px;
+    }
+
+    .page-header p {
+      font-size: 1.2rem;
+      opacity: 0.8;
+      max-width: 700px;
+      margin: 0 auto;
+    }
+
+    /* ================ NEWS GRID ================ */
+    .news-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+      gap: 30px;
+    }
+
+    .news-card {
+      background: rgba(30,30,30,0.7);
+      border-radius: 20px;
+      overflow: hidden;
+      transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+      transform-style: preserve-3d;
+      position: relative;
+      box-shadow: 0 10px 20px rgba(0,0,0,0.2);
+    }
+
+    .news-card:hover {
+      transform: translateY(-10px) rotateX(5deg);
+      box-shadow: var(--shadow);
+      z-index: 10;
+    }
+
+    .card-image {
+      height: 220px;
+      background-size: cover;
+      background-position: center;
+      position: relative;
+    }
+
+    .card-category {
+      position: absolute;
+      top: 15px;
+      right: 15px;
+      background: var(--primary);
+      color: white;
+      padding: 5px 12px;
+      border-radius: 20px;
+      font-size: 0.9rem;
+      font-weight: 700;
+      z-index: 2;
+    }
+
+    .card-date {
+      position: absolute;
+      bottom: 15px;
+      right: 15px;
+      background: rgba(0,0,0,0.6);
+      color: white;
+      padding: 4px 10px;
+      border-radius: 10px;
+      font-size: 0.85rem;
+    }
+
+    .card-content {
+      padding: 25px;
+    }
+
+    .card-title {
+      font-size: 1.4rem;
+      margin-bottom: 12px;
+      transition: color 0.3s;
+    }
+
+    .news-card:hover .card-title {
+      color: var(--accent);
+    }
+
+    .card-excerpt {
+      font-size: 1rem;
+      opacity: 0.85;
+      margin-bottom: 20px;
+      line-height: 1.6;
+    }
+
+    .read-more {
+      color: var(--primary);
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      transition: all 0.3s;
+    }
+
+    .read-more:hover {
+      gap: 10px;
+    }
+
+    /* ================ THREE.JS BACKGROUND ================ */
+    #three-bg {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      z-index: -1;
+      pointer-events: none;
+    }
+
+    /* ================ FOOTER ================ */
+    footer {
+      background: #000;
+      padding: 60px 0 30px;
+      margin-top: 80px;
+    }
+
+    .footer-content {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 40px;
+    }
+
+    .footer-col h3 {
+      color: var(--accent);
+      margin-bottom: 20px;
+      font-size: 1.5rem;
+    }
+
+    .footer-col ul li {
+      margin-bottom: 10px;
+    }
+
+    .footer-col ul li a {
+      opacity: 0.8;
+      transition: opacity 0.2s;
+    }
+
+    .footer-col ul li a:hover {
+      opacity: 1;
+      color: var(--primary);
+    }
+
+    .socials {
+      display: flex;
+      gap: 15px;
+      margin-top: 20px;
+    }
+
+    .socials a {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 40px;
+      height: 40px;
+      background: var(--dark);
+      border-radius: 50%;
+      transition: all 0.3s;
+    }
+
+    .socials a:hover {
+      background: var(--primary);
+      transform: translateY(-3px);
+    }
+
+    .copyright {
+      text-align: center;
+      margin-top: 40px;
+      padding-top: 20px;
+      border-top: 1px solid rgba(255,255,255,0.1);
+      opacity: 0.7;
+    }
+
+    /* ================ RESPONSIVE ================ */
+    @media (max-width: 768px) {
+      .mobile-toggle {
+        display: block;
+      }
+      .nav-links {
+        position: fixed;
+        top: 80px;
+        right: -100%;
+        flex-direction: column;
+        background: var(--dark);
+        width: 80%;
+        height: calc(100vh - 80px);
+        padding: 40px;
+        transition: right 0.4s ease;
+        box-shadow: -5px 0 15px rgba(0,0,0,0.5);
+      }
+      .nav-links.active {
+        right: 0;
+      }
+      .news-grid {
+        grid-template-columns: 1fr;
+      }
+      .page-header h1 {
+        font-size: 2.4rem;
+      }
+    }
+
+    @media (max-width: 480px) {
+      .card-image {
+        height: 180px;
+      }
+      .card-title {
+        font-size: 1.2rem;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- HEADER -->
+  <header>
+    <div class="container navbar">
+      <a href="index.html" class="logo">ورزشی‌پلاس</a>
+      <button class="mobile-toggle">☰</button>
+      <ul class="nav-links">
+        <li><a href="index.html">خانه</a></li>
+        <li><a href="news.html">اخبار</a></li>
+        <li><a href="worldcup2026.html">جام جهانی 2026</a></li>
+        <li><a href="teams.html">تیم‌ها</a></li>
+        <li><a href="players.html">بازیکنان</a></li>
+        <li><a href="contact.html">تماس</a></li>
+      </ul>
+    </div>
+  </header>
+
+  <!-- THREE.JS BACKGROUND -->
+  <div id="three-bg"></div>
+
+  <!-- MAIN CONTENT -->
+  <section class="main-content">
+    <div class="container">
+      <div class="page-header">
+        <h1>جدیدترین اخبار ورزشی</h1>
+        <p>اخبار به‌روز فوتبال، بسکتبال، والیبال، جام جهانی 2026 و دیگر رویدادهای بزرگ ورزشی جهان</p>
+      </div>
+
+      <div class="news-grid">
+        <!-- News Item 1 -->
+        <div class="news-card">
+          <div class="card-image" style="background-image: url('https://images.unsplash.com/photo-1544836236-7d0f68ac9e8e?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80');">
+            <div class="card-category">جام جهانی 2026</div>
+            <div class="card-date">28 نوامبر 2025</div>
+          </div>
+          <div class="card-content">
+            <h3 class="card-title">فیفا تأیید کرد: تیم ملی ایران مستقیماً به جام جهانی 2026 راه پیدا کرد</h3>
+            <p class="card-excerpt">با توجه به رتبه 22 جهانی، ایران بدون نیاز به مرحله حذفی، بلیط حضور در آمریکا، کانادا و مکزیک را دریافت کرد.</p>
+            <a href="#" class="read-more">ادامه مطلب →</a>
+          </div>
+        </div>
+
+        <!-- News Item 2 -->
+        <div class="news-card">
+          <div class="card-image" style="background-image: url('https://images.unsplash.com/photo-1518727257147-e6e26d763c2a?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80');">
+            <div class="card-category">بازیکنان</div>
+            <div class="card-date">27 نوامبر 2025</div>
+          </div>
+          <div class="card-content">
+            <h3 class="card-title">رونالدو در 40 سالگی همچنان برای جام جهانی تمرین می‌کند</h3>
+            <p class="card-excerpt">ستاره پرتغالی اعلام کرد: «این آخرین فرصت من برای برنده شدن جام جهانی است.»</p>
+            <a href="#" class="read-more">ادامه مطلب →</a>
+          </div>
+        </div>
+
+        <!-- News Item 3 -->
+        <div class="news-card">
+          <div class="card-image" style="background-image: url('https://images.unsplash.com/photo-1580317288343-8b0e29a5a46e?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80');">
+            <div class="card-category">NBA</div>
+            <div class="card-date">26 نوامبر 2025</div>
+          </div>
+          <div class="card-content">
+            <h3 class="card-title">لبرون جیمز رکورد جدیدی در NBA ثبت کرد</h3>
+            <p class="card-excerpt">او با 40 سال سن، بیشترین امتیاز را در یک بازی در تاریخ NBA برای بازیکنان بالای 40 سال کسب کرد.</p>
+            <a href="#" class="read-more">ادامه مطلب →</a>
+          </div>
+        </div>
+
+        <!-- News Item 4 -->
+        <div class="news-card">
+          <div class="card-image" style="background-image: url('https://images.unsplash.com/photo-1520374923668-3e81451d0e1b?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80');">
+            <div class="card-category">والیبال</div>
+            <div class="card-date">25 نوامبر 2025</div>
+          </div>
+          <div class="card-content">
+            <h3 class="card-title">تیم ملی والیبال ایران قهرمان آسیا شد</h3>
+            <p class="card-excerpt">ایران در فینال با نتیجه 3-1 بر ژاپن پیروز شد و برای هشتمین بار عنوان قهرمانی آسیا را به دست آورد.</p>
+            <a href="#" class="read-more">ادامه مطلب →</a>
+          </div>
+        </div>
+
+        <!-- News Item 5 -->
+        <div class="news-card">
+          <div class="card-image" style="background-image: url('https://images.unsplash.com/photo-1543048831-3a7f7e0a7f2c?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80');">
+            <div class="card-category">جام جهانی 2026</div>
+            <div class="card-date">24 نوامبر 2025</div>
+          </div>
+          <div class="card-content">
+            <h3 class="card-title">لوگوی رسمی جام جهانی 2026 فاش شد!</h3>
+            <p class="card-excerpt">طراحی ترکیبی از نمادهای فرهنگی آمریکا، کانادا و مکزیک با الهام از طبیعت و فوتبال جهانی.</p>
+            <a href="#" class="read-more">ادامه مطلب →</a>
+          </div>
+        </div>
+
+        <!-- News Item 6 -->
+        <div class="news-card">
+          <div class="card-image" style="background-image: url('https://images.unsplash.com/photo-1519868052003-c7eb7c0f6e07?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80');">
+            <div class="card-category">فوتبال اروپا</div>
+            <div class="card-date">23 نوامبر 2025</div>
+          </div>
+          <div class="card-content">
+            <h3 class="card-title">هالند به باشگاه جدیدی پیوست</h3>
+            <p class="card-excerpt">این بازیکن هلندی قراردادی چندساله با یکی از غول‌های اروپایی امضا کرد.</p>
+            <a href="#" class="read-more">ادامه مطلب →</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="container">
+      <div class="footer-content">
+        <div class="footer-col">
+          <h3>ورزشی‌پلاس</h3>
+          <p>پلتفرم پیشرو در ارائه محتوای ورزشی با کیفیت بالا و طراحی نوین.</p>
+          <div class="socials">
+            <a href="#">ت</a>
+            <a href="#">ا</a>
+            <a href="#">ای</a>
+            <a href="#">ی</a>
+          </div>
+        </div>
+        <div class="footer-col">
+          <h3>صفحات</h3>
+          <ul>
+            <li><a href="index.html">خانه</a></li>
+            <li><a href="news.html">اخبار</a></li>
+            <li><a href="worldcup2026.html">جام جهانی 2026</a></li>
+            <li><a href="teams.html">تیم‌ها</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h3>تماس</h3>
+          <ul>
+            <li>ایمیل: info@varzeshplus.com</li>
+            <li>تلگرام: @varzeshplus</li>
+          </ul>
+        </div>
+      </div>
+      <div class="copyright">
+        &copy; 2025 ورزشی‌پلاس. تمامی حقوق محفوظ است.
+      </div>
+    </div>
+  </footer>
+
+  <!-- THREE.JS -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+
+  <script>
+    // ========== MOBILE MENU ==========
+    document.querySelector('.mobile-toggle').addEventListener('click', () => {
+      document.querySelector('.nav-links').classList.toggle('active');
+    });
+
+    // ========== THREE.JS BACKGROUND (FLOATING FOOTBALLS) ==========
+    const container = document.getElementById('three-bg');
+    if (container) {
+      let scene, camera, renderer, balls = [];
+      const ballCount = 15;
+
+      function init() {
+        scene = new THREE.Scene();
+        scene.fog = new THREE.Fog(0x000000, 15, 30);
+
+        camera = new THREE.PerspectiveCamera(75, window.innerWidth / window.innerHeight, 0.1, 1000);
+        camera.position.z = 20;
+
+        renderer = new THREE.WebGLRenderer({ alpha: true });
+        renderer.setSize(window.innerWidth, window.innerHeight);
+        renderer.setPixelRatio(window.devicePixelRatio);
+        container.appendChild(renderer.domElement);
+
+        // Create multiple floating footballs
+        const geometry = new THREE.IcosahedronGeometry(0.8, 0);
+        const material = new THREE.MeshStandardMaterial({
+          color: 0xffffff,
+          roughness: 0.4,
+          metalness: 0.1
+        });
+
+        for (let i = 0; i < ballCount; i++) {
+          const ball = new THREE.Mesh(geometry, material.clone());
+          ball.position.x = (Math.random() - 0.5) * 50;
+          ball.position.y = (Math.random() - 0.5) * 30;
+          ball.position.z = (Math.random() - 0.5) * 40 - 20;
+          ball.userData = {
+            speedX: (Math.random() - 0.5) * 0.02,
+            speedY: (Math.random() - 0.5) * 0.02,
+            rotationSpeed: Math.random() * 0.02
+          };
+          scene.add(ball);
+          balls.push(ball);
+        }
+
+        // Lighting
+        const ambient = new THREE.AmbientLight(0x333333);
+        scene.add(ambient);
+
+        const pointLight = new THREE.PointLight(0xff5522, 1, 100);
+        pointLight.position.set(10, 10, 10);
+        scene.add(point-light);
+
+        animate();
+        window.addEventListener('resize', onWindowResize);
+      }
+
+      function onWindowResize() {
+        camera.aspect = window.innerWidth / window.innerHeight;
+        camera.updateProjectionMatrix();
+        renderer.setSize(window.innerWidth, window.innerHeight);
+      }
+
+      function animate() {
+        requestAnimationFrame(animate);
+
+        balls.forEach(ball => {
+          ball.position.x += ball.userData.speedX;
+          ball.position.y += ball.userData.speedY;
+          ball.rotation.x += ball.userData.rotationSpeed;
+          ball.rotation.y += ball.userData.rotationSpeed;
+
+          // Bounce off boundaries
+          if (Math.abs(ball.position.x) > 25) ball.userData.speedX *= -1;
+          if (Math.abs(ball.position.y) > 15) ball.userData.speedY *= -1;
+        });
+
+        renderer.render(scene, camera);
+      }
+
+      init();
+    }
+  </script>
+</body>
+</html>
